@@ -1,0 +1,5 @@
+import socket
+import struct
+import json
+
+with open("Rules.json","r") as f

@@ -1,0 +1,21 @@
+import socket
+import struct
+import json
+
+
+with open("Rules.json","r") as f:
+    blacklist = json.load(f)
+
+sock = socket.socket(socket.AF_INET,socket.SOCK_DGRAM)
+sock.bind(("0.0.0.0",53))#port 53 - DNS 
+print("the Sniffer System is ready")
+
+offest = 12
+label=[]
+while True:
+    length = data[offest]
+    if length==0:
+        offest+=1
+        break
+
+    offest+=1

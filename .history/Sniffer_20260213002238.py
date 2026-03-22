@@ -1,0 +1,9 @@
+import socket
+import struct
+import json
+
+with open("Rules.json","r") as f:
+    blacklist = json.load(f)
+
+sock = socket.socket(socket.AF_INET,socket.SOCK_DGRAM)
+sock.bind((

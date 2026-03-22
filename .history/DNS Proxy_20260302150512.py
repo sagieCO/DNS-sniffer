@@ -1,0 +1,15 @@
+import json
+from scapy.all import *
+import socket
+
+sock = socket.socket(socket.AF_INET,socket.SOCK_DGRAM)
+sock.bind(('0.0.0.0',53))
+
+print("DNS Server is ready")
+
+while True:
+    data,addr = sock.recv(512)
+
+    packet = DNS(data)
+    if packet.qr==0:
+        domain=packet.qr.
